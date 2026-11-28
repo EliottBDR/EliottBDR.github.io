@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eliott Boudier — Portfolio (bientôt disponible)</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --fg: #0d1b2a; --muted: #5b6b7d; --accent: #1f6feb;
+    --line: #d5deea; --card: #ffffff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a1220; --fg: #e6edf6; --muted: #8fa2b8; --accent: #58a6ff;
+      --line: #1e2b40; --card: #101b2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; padding: 24px; overflow-x: hidden; overflow-y: auto; position: relative;
+  }
+  .grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: .5;
+    mask-image: radial-gradient(circle at center, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 20%, transparent 75%);
+  }
+  .plane {
+    position: fixed; top: 14%; left: -80px; z-index: 0; width: 56px; height: 56px;
+    color: var(--accent); opacity: .5; animation: fly 22s linear infinite;
+  }
+  @keyframes fly {
+    from { transform: translate(0, 0) rotate(90deg); }
+    to   { transform: translate(calc(100vw + 160px), -60px) rotate(90deg); }
+  }
+  main {
+    position: relative; z-index: 1; margin: auto; text-align: center; width: 100%; max-width: 520px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 40px 32px 32px;
+  }
+  .radar { position: relative; width: 150px; height: 150px; margin: 0 auto 24px; }
+  .radar svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
+  .sweep {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg 285deg, color-mix(in srgb, var(--accent) 45%, transparent) 360deg);
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .blip { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: blip 4s ease-out infinite; opacity: 0; }
+  .b1 { top: 28%; left: 62%; animation-delay: .6s; }
+  .b2 { top: 64%; left: 30%; animation-delay: 2.2s; }
+  .b3 { top: 40%; left: 22%; animation-delay: 3.3s; }
+  @keyframes blip { 0% { opacity: 1; transform: scale(1); } 60% { opacity: 0; transform: scale(2.4); } 100% { opacity: 0; } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 999px; padding: 6px 14px; margin-bottom: 20px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  h1 { font-size: clamp(32px, 7vw, 46px); margin: 0 0 10px; letter-spacing: -.02em; }
+  .role { color: var(--muted); margin: 0 0 28px; font-size: 16px; line-height: 1.5; }
+  .msg { font-size: 22px; font-weight: 600; margin: 0 0 14px; }
+  .status { height: 22px; color: var(--muted); font-size: 15px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; margin: 0 0 22px; transition: opacity .35s; }
+  .status::after { content: "▍"; color: var(--accent); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 0 auto 26px; max-width: 320px; }
+  .bar span { display: block; height: 100%; width: 40%; background: var(--accent); border-radius: 999px; animation: load 2.4s ease-in-out infinite; }
+  @keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+  .steps { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .steps li { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; }
+  .steps i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .steps li.on i { background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+  .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .links a {
+    color: var(--fg); text-decoration: none; border: 1px solid var(--line);
+    padding: 10px 18px; border-radius: 10px; font-size: 15px;
+    transition: border-color .2s, color .2s;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .plane, .dot, .bar span, .sweep, .blip, .steps i, .status::after { animation: none; } .blip { opacity: 1; } }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+  </svg>
+
+  <main>
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6">
+        <circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="16"/>
+        <line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/>
+      </svg>
+      <div class="sweep"></div>
+      <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+    </div>
+
+    <div class="badge"><span class="dot"></span>Site en construction</div>
+    <h1>Eliott Boudier</h1>
+    <p class="role">Élève en cycle préparatoire intégré, CY Tech / Supméca</p>
+
+    <p class="msg">Mon portfolio arrive bientôt...</p>
+    <p class="status" id="status" aria-live="polite">Vérifications avant décollage…</p>
+    <div class="bar" role="img" aria-label="Chargement en cours"><span></span></div>
+
+    <ul class="steps">
+      <li class="on"><i></i>Parcours</li>
+      <li class="on"><i></i>Projets</li>
+      <li><i></i>Contact</li>
+    </ul>
+
+    <div class="links">
+      <a href="https://github.com/EliottBDR" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+<script>
+  var msgs = [
+    "Vérifications avant décollage…",
+    "Calibration du radar…",
+    "Assemblage des projets…",
+    "En attente de l’autorisation de décollage…",
+    "Cap sur la mise en ligne…"
+  ];
+  var el = document.getElementById("status"), i = 0;
+  setInterval(function () {
+    el.style.opacity = 0;
+    setTimeout(function () { i = (i + 1) % msgs.length; el.textContent = msgs[i]; el.style.opacity = 1; }, 350);
+  }, 2800);
+</script>
+</body>
+</html>
